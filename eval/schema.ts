@@ -11,7 +11,7 @@ export const CaseSchema = z.object({
     .array(
       z.object({
         question: z.string().min(1),
-        type: z.enum(["same-words", "paraphrase"]),
+        type: z.enum(["same-words", "paraphrase", "multi-hop"]),
         expected: z.array(z.string()).min(1),
       }),
     )

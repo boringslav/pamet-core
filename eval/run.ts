@@ -4,6 +4,8 @@ import rawCases from "./cases.json";
 import { CasesSchema } from "./schema";
 
 const LIMIT = 5;
+// Every hand-written case shares one user, so the cases act as each other's distractors.
+const SCOPE = { userId: "handwritten" };
 const cases = CasesSchema.parse(rawCases);
 const scores: Record<string, { found: number; total: number }> = {};
 
@@ -32,12 +34,13 @@ for (const testCase of cases) {
     store.add({
       text: message.text,
       source: { kind: "conversation", ref },
+      scope: SCOPE,
     });
   }
 
   for (const { question, type, expected } of testCase.questions) {
     const refs = new Set(
-      store.search(question, { limit: LIMIT }).map((r) => r.memory.source.ref),
+      store.search(question, { scope: SCOPE, limit: LIMIT }).map((r) => r.memory.source.ref),
     );
     const score = (scores[type] ??= { found: 0, total: 0 });
 
