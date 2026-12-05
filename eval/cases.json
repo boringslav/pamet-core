@@ -235,5 +235,54 @@
                 ]
             }
         ]
+    },
+    {
+        "id": "case-005",
+        "messages": [
+            {
+                "id": "m1",
+                "text": "I have a cat named Whiskers."
+            },
+            {
+                "id": "m2",
+                "text": "Whiskers likes to eat steak"
+            },
+            {
+                "id": "m3",
+                "text": "My neighbor's dog Rex is always barking."
+            },
+            {
+                "id": "m4",
+                "text": "I had chicken for dinner last night."
+            },
+            {
+                "id": "m5",
+                "text": "My sister named her goldfish Bubbles."
+            }
+        ],
+        "questions": [
+            {
+                "question": "What is the name of my cat?",
+                "type": "same-words",
+                "expected": [
+                    "m1"
+                ]
+            },
+            {
+                "question": "What is my pet's name?",
+                "type": "paraphrase",
+                "expected": [
+                    "m1"
+                ]
+            },
+            {
+                "question": "What does the cat like to eat?",
+                "type": "multi-hop",
+                "expected": [
+                    "m1",
+                    "m2"
+                ]
+            }
+        ]
     }
 ]
