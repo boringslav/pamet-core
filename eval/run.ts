@@ -1,6 +1,7 @@
 import { Database } from "bun:sqlite";
 import { openMemoryStore } from "../src/memory/store";
 import rawCases from "./cases.json";
+import { recallAtK } from "./metrics";
 import { CasesSchema } from "./schema";
 
 const LIMIT = 5;
@@ -8,6 +9,8 @@ const LIMIT = 5;
 const SCOPE = { userId: "handwritten" };
 const cases = CasesSchema.parse(rawCases);
 const scores: Record<string, { found: number; total: number }> = {};
+// One recall@5 score per question.
+const recalls: number[] = [];
 
 // One database for every case and run, in the project root for DataGrip.
 const DB_PATH = new URL("../eval.db", import.meta.url).pathname;
@@ -39,9 +42,13 @@ for (const testCase of cases) {
   }
 
   for (const { question, type, expected } of testCase.questions) {
-    const refs = new Set(
-      store.search(question, { scope: SCOPE, limit: LIMIT }).map((r) => r.memory.source.ref),
-    );
+    const returned = store
+      .search(question, { scope: SCOPE, limit: LIMIT })
+      .map((r) => r.memory.source.ref);
+    const expectedRefs = expected.map((id) => `${testCase.id}#${id}`);
+    recalls.push(recallAtK(expectedRefs, returned, 5));
+
+    const refs = new Set(returned);
     const score = (scores[type] ??= { found: 0, total: 0 });
 
     for (const id of expected) {
@@ -68,3 +75,6 @@ for (const [type, score] of Object.entries(scores)) {
   total += score.total;
 }
 report("overall", found, total);
+
+const macro = recalls.reduce((sum, recall) => sum + recall, 0) / recalls.length;
+console.log(`macro recall@5: ${Math.round(macro * 100)}%`);
