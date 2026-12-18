@@ -1,112 +1,63 @@
-# Evals, explained from zero
+# Evals in short
 
-This page assumes you know nothing about search evaluation. It takes about five minutes.
+An **eval** is a test for search quality: questions, the memories each one *should* return, and a count of how often search got them.
 
-## What problem are we solving?
+## Words
 
-pamet stores memories, and an agent searches them:
+- **expected**: memories that should be found (picked by hand)
+- **returned**: memories search gave back, best first
+- **k**: how many top results we look at
 
-> **Memory:** "My cat is called Mimi"
-> **Question:** "What is the name of my cat?"
+## Two metrics
 
-If search returns that memory, the agent can answer. If it doesn't, the agent can't.
-
-An **eval** is a test for search quality. We write down questions, and for each one the memories that *should* come back. Then we run search and count how often it was right. That gives us a number, so when we change how search works we can tell whether it got better or worse.
-
-## The three words you need
-
-- **expected**: the memories that should be found. We decide these by hand.
-- **returned**: the memories search actually gave back, best first.
-- **k**: how many results from the top we look at. "top 5" means k = 5.
-
-## Metric 1: recall@k
-
-*Of the memories we expected, what fraction is in the top k?*
+**recall@k**: what fraction of the expected memories is in the top k.
 
 ```text
-recall@k = expected memories found in the top k / number of expected memories
+expected: A B C D      returned: X B Y Z A C ...
+
+recall@1 = 0/4     recall@5 = 2/4     recall@10 = 3/4
 ```
 
-Say we expect 4 memories, `A B C D`, and search returns:
-
-```text
-position   1   2   3   4   5   6   7   8   9   10
-returned   X   B   Y   Z   A   C   W   V   U   T
-```
-
-| | Found so far | Score |
-|---|---|---|
-| recall@1 | nothing | 0/4 = 0% |
-| recall@5 | B, A | 2/4 = 50% |
-| recall@10 | B, A, C | 3/4 = 75% |
-
-`D` never came back, so no k in this list reaches 100%.
-
-The bottom number is always the number of **expected** memories. And a memory returned twice still counts once, otherwise you could score above 100%.
-
-## Metric 2: all-found@k
-
-*Are **all** the expected memories in the top k? Yes = 1, no = 0.*
-
-Why have this too? Look at this question:
+**all-found@k**: 1 if *every* expected memory is in the top k, else 0. It matters for questions that need several memories:
 
 > "What city does my sister's employer operate from?"
-> - A: "My sister Ana works at Acme"
-> - B: "Acme is based in Varna"
+> needs "My sister Ana works at Acme" **and** "Acme is based in Varna"
 
-If search finds only A, recall is 50%. But the agent can't answer **at all**, because the city is in B. all-found gives this 0, which is the honest score. Questions that need several memories combined are called **multi-hop**.
+Finding one gives 50% recall, but the agent still can't answer.
 
-## Which k should I look at?
+**Which k?** The number of results your agent actually reads.
 
-The one that matches how many results your agent reads.
+## Combining questions
 
-| | recall@1 | recall@10 |
+| Question | Found | Recall |
 |---|---|---|
-| Method R | 80% | 82% |
-| Method S | 30% | 95% |
+| Every city I've lived in | 6 of 8 | 75% |
+| My dog's name | 0 of 1 | 0% |
+| Where I work | 0 of 1 | 0% |
 
-If your agent reads only the first result, R is far better. If it reads ten, S is better.
+- **Micro**: all memories in one pile. 6/10 = 60%.
+- **Macro**: average of the recall column. 25%.
 
-## From many questions to one number
-
-Each question gets its own score. There are two ways to combine them, and they can disagree.
-
-| Question | Expected memories | Found | Recall |
-|---|---|---|---|
-| List every city I've lived in | 8 | 6 | 75% |
-| What's my dog's name? | 1 | 0 | 0% |
-| Where do I work? | 1 | 0 | 0% |
-
-- **Micro average**: put all memories in one pile. 6 found out of 10 = **60%**.
-- **Macro average**: average the recall column. (75 + 0 + 0) / 3 = **25%**.
-
-Micro says 60%, yet two of the three questions failed completely. The city question has 8 memories, so it gets 8 votes. Macro gives every question one vote. To know whether the agent is more useful, look at **macro**.
+Macro gives every question one vote, so use it.
 
 ## Question types
 
-The hand-written questions come in three types:
+- **same-words**: question uses the memory's words
+- **paraphrase**: same meaning, different words
+- **multi-hop**: needs more than one memory
 
-- **same-words**: the question uses the words from the memory ("What is the name of my cat?").
-- **paraphrase**: same meaning, different words ("What is my pet's name?" when the memory says *cat*).
-- **multi-hop**: needs more than one memory.
+## Saving results
 
-pamet searches with BM25 today, which matches words and knows nothing about meaning. So we expect it to do well on same-words and badly on paraphrase. Embeddings, which search by meaning, are the next method to try.
+One overall number is not enough to compare methods:
 
-## Running it
+- It can't say which type changed. A gain in paraphrase and a loss in multi-hop can cancel out.
+- So report each type separately.
+- A type score says *that* something dropped, not *where*. So also save, per question: the question, expected refs and returned refs in order. Missed refs and score follow from those.
 
-```sh
-bun run eval        # run the questions in eval/cases.json
-bun test test/eval  # test the two metric functions
-```
+Two files are only comparable if they used the same test:
 
-## Where things live
-
-| File | What it is |
-|---|---|
-| `eval/cases.json` | the memories, questions and expected answers |
-| `eval/metrics.ts` | `recallAtK` and `allFoundAtK` |
-| `eval/run.ts` | runs search on every question and prints the scores |
-| `test/eval/metrics.test.ts` | tests for the metrics |
+- Adding a question, or rewording one, moves the score while search stays the same. Counting questions misses a reword, so save a **hash** of `cases.json`.
+- Search must return at least as many results as the largest k. With a limit of 5, "recall@10" is really recall@5. Raising the limit leaves recall@1 and recall@5 unchanged.
 
 ## Current results (BM25, k = 5, 2026-12-16)
 
@@ -118,12 +69,19 @@ bun test test/eval  # test the two metric functions
 | overall (micro) | 9/15 (60%) |
 | overall (macro) | 57% |
 
-There are only 14 questions, so a single question moves the macro score by about 7 points. Don't read much into small differences yet.
+Only 14 questions, so one question moves macro by about 7 points.
 
-## What's next
+## Running it
 
-Reporting all the metrics per question type and saving the results is tracked in [#9](https://github.com/boringslav/pamet-core/issues/9).
+```sh
+bun run eval        # run the questions in eval/cases.json
+bun test test/eval  # test the metric functions
+```
 
-## Read more
+| File | What it is |
+|---|---|
+| `eval/cases.json` | memories, questions, expected answers |
+| `eval/metrics.ts` | `recallAtK`, `allFoundAtK` |
+| `eval/run.ts` | runs every question, prints scores |
 
-See the [reading list](reading-list.md), section 2.
+Next: [#9](https://github.com/boringslav/pamet-core/issues/9). Background: [reading list](reading-list.md), section 2.
