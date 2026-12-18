@@ -29,6 +29,9 @@ export type Scores = {
   "allFound@10": number;
 };
 
+/** `scores` is null when there are no questions of the type. */
+export type TypeScores = { count: number; scores: Scores | null };
+
 /** Contents of eval/results/<suite>-<method>.json */
 export type EvalResults = {
   suite: string;
@@ -36,7 +39,7 @@ export type EvalResults = {
   /** Hash of the cases file. Runs are only comparable if it matches. */
   casesHash: string;
   /** Macro averages for each question type. */
-  byType: Record<QuestionType, Scores>;
+  byType: Record<QuestionType, TypeScores>;
   questions: {
     caseId: string;
     question: string;

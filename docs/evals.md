@@ -70,29 +70,30 @@ A question type with no questions has no average (`0 / 0` is `NaN`, which JSON w
 
 Pick test inputs that a wrong implementation fails. `[0.5, 1, 0]` has both mean and median 0.5; `[1, 1, 0.4]` tells them apart. Compare decimals with `toBeCloseTo`.
 
-## Current results (BM25, k = 5, 2026-12-16)
+## Current results (BM25, 2026-12-18)
 
-| | Score |
-|---|---|
-| same-words (micro) | 6/6 (100%) |
-| paraphrase (micro) | 1/7 (14%) |
-| multi-hop (micro) | 2/2 (100%) |
-| overall (micro) | 9/15 (60%) |
-| overall (macro) | 57% |
+| Type (questions) | recall@1 | recall@5 | recall@10 | all-found@10 |
+|---|---|---|---|---|
+| same-words (6) | 83% | 100% | 100% | 100% |
+| paraphrase (7) | 0% | 29% | 29% | 29% |
+| multi-hop (1) | 50% | 100% | 100% | 100% |
 
-Only 14 questions, so one question moves macro by about 7 points.
+Scores are macro averages. With so few questions, one paraphrase question is 14 points, and multi-hop has only one.
+
+Earlier runs reported paraphrase as 14%. They reused `eval.db` across runs, so it did not match `cases.json`. The database is now rebuilt on every run.
 
 ## Running it
 
 ```sh
-bun run eval        # run the questions in eval/cases.json
-bun test test/eval  # test the metric functions
+bun run eval        # run eval/cases.json and write the results file
+bun test test/eval  # test the scoring functions
 ```
 
 | File | What it is |
 |---|---|
 | `eval/cases.json` | memories, questions, expected answers |
-| `eval/metrics.ts` | `recallAtK`, `allFoundAtK` |
-| `eval/run.ts` | runs every question, prints scores |
+| `eval/metrics.ts` | `recallAtK`, `allFoundAtK`, `averageByType` |
+| `eval/run.ts` | runs every question, prints and saves scores |
+| `eval/results/` | one results file per suite and method |
 
-Next: [#9](https://github.com/boringslav/pamet-core/issues/9). Background: [reading list](reading-list.md), section 2.
+Background: [reading list](reading-list.md), section 2.
