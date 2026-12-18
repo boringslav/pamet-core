@@ -1,28 +1,26 @@
-import { Database } from "bun:sqlite";
+import { rm } from "node:fs/promises";
 import { openMemoryStore } from "../src/memory/store";
-import rawCases from "./cases.json";
-import { allFoundAtK, recallAtK } from "./metrics";
-import { CasesSchema, type EvalResults } from "./schema";
+import { allFoundAtK, averageByType, recallAtK } from "./metrics";
+import { CasesSchema, type EvalResults, type QuestionType } from "./schema";
 
 // Deep enough for the largest k that gets scored.
 const LIMIT = 10;
 // Every hand-written case shares one user, so the cases act as each other's distractors.
 const SCOPE = { userId: "handwritten" };
-const cases = CasesSchema.parse(rawCases);
-const scores: Record<string, { found: number; total: number }> = {};
+const SUITE = "handwritten";
+const METHOD = "bm25";
+// Hashed and parsed from the same text, so the hash always describes what was run.
+const casesText = await Bun.file(new URL("./cases.json", import.meta.url)).text();
+const casesHash = new Bun.CryptoHasher("sha256").update(casesText).digest("hex");
+const cases = CasesSchema.parse(JSON.parse(casesText));
 // One entry per question, for the results file.
 const questions: EvalResults["questions"] = [];
 
-// One database for every case and run, in the project root for DataGrip.
+// Kept in the project root for DataGrip, and rebuilt on every run so it can't
+// hold text that has since changed in cases.json.
 const DB_PATH = new URL("../eval.db", import.meta.url).pathname;
+for (const suffix of ["", "-wal", "-shm"]) await rm(DB_PATH + suffix, { force: true });
 const store = openMemoryStore({ path: DB_PATH });
-
-// Messages saved by earlier runs, so they aren't added again.
-const db = new Database(DB_PATH, { readonly: true });
-const savedRefs = new Set(
-  db.query<{ ref: string }, []>("SELECT source_ref AS ref FROM memories").all().map((r) => r.ref),
-);
-db.close();
 
 for (const testCase of cases) {
   const ids = new Set<string>();
@@ -33,11 +31,9 @@ for (const testCase of cases) {
       continue;
     }
     ids.add(message.id);
-    const ref = `${testCase.id}#${message.id}`;
-    if (savedRefs.has(ref)) continue;
     store.add({
       text: message.text,
-      source: { kind: "conversation", ref },
+      source: { kind: "conversation", ref: `${testCase.id}#${message.id}` },
       scope: SCOPE,
     });
   }
@@ -46,6 +42,9 @@ for (const testCase of cases) {
     const returned = store
       .search(question, { scope: SCOPE, limit: LIMIT })
       .map((r) => r.memory.source.ref);
+    for (const id of expected) {
+      if (!ids.has(id)) throw new Error(`${testCase.id}: unknown expected ID ${id}`);
+    }
     const expectedRefs = expected.map((id) => `${testCase.id}#${id}`);
     questions.push({
       caseId: testCase.id,
@@ -61,35 +60,38 @@ for (const testCase of cases) {
         "allFound@10": allFoundAtK(expectedRefs, returned, 10),
       },
     });
-
-    // The counters below report top 5.
-    const refs = new Set(returned.slice(0, 5));
-    const score = (scores[type] ??= { found: 0, total: 0 });
-
-    for (const id of expected) {
-      if (!ids.has(id)) throw new Error(`${testCase.id}: unknown expected ID ${id}`);
-      score.total++;
-      if (refs.has(`${testCase.id}#${id}`)) score.found++;
-      else console.log(`MISS ${testCase.id} ${id}: ${question}`);
-    }
   }
 }
 
 store.close();
 
-function report(label: string, found: number, total: number) {
-  const percent = total ? Math.round((found / total) * 100) : 0;
-  console.log(`${label}: ${found}/${total} (${percent}%)`);
+function summarize(type: QuestionType) {
+  return averageByType(questions.filter((q) => q.type === type).map((q) => q.scores));
 }
 
-let found = 0;
-let total = 0;
-for (const [type, score] of Object.entries(scores)) {
-  report(type, score.found, score.total);
-  found += score.found;
-  total += score.total;
-}
-report("overall", found, total);
+const results: EvalResults = {
+  suite: SUITE,
+  method: METHOD,
+  casesHash,
+  byType: {
+    "same-words": summarize("same-words"),
+    paraphrase: summarize("paraphrase"),
+    "multi-hop": summarize("multi-hop"),
+  },
+  questions,
+};
 
-const macro = questions.reduce((sum, q) => sum + q.scores["recall@5"], 0) / questions.length;
-console.log(`macro recall@5: ${Math.round(macro * 100)}%`);
+for (const { caseId, question, missed } of questions) {
+  for (const ref of missed) console.log(`MISS ${ref} (${caseId}, not in top ${LIMIT}): ${question}`);
+}
+
+const percent = (value: number) => `${Math.round(value * 100)}%`;
+for (const [type, { count, scores }] of Object.entries(results.byType)) {
+  const summary = scores
+    ? Object.entries(scores).map(([metric, value]) => `${metric} ${percent(value)}`).join("  ")
+    : "no questions";
+  console.log(`${type} (${count}): ${summary}`);
+}
+
+const resultsUrl = new URL(`./results/${SUITE}-${METHOD}.json`, import.meta.url);
+await Bun.write(resultsUrl, `${JSON.stringify(results, null, 2)}\n`);
