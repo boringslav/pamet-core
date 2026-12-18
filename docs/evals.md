@@ -75,12 +75,14 @@ Pick test inputs that a wrong implementation fails. `[0.5, 1, 0]` has both mean 
 | Type (questions) | recall@1 | recall@5 | recall@10 | all-found@10 |
 |---|---|---|---|---|
 | same-words (6) | 83% | 100% | 100% | 100% |
-| paraphrase (7) | 0% | 29% | 29% | 29% |
+| paraphrase (7) | 0% | 14% | 29% | 29% |
 | multi-hop (1) | 50% | 100% | 100% | 100% |
 
 Scores are macro averages. With so few questions, one paraphrase question is 14 points, and multi-hop has only one.
 
-Earlier runs reported paraphrase as 14%. They reused `eval.db` across runs, so it did not match `cases.json`. The database is now rebuilt on every run.
+The database is rebuilt on every run, and every case is loaded before any question runs. So every question searches all 38 memories.
+
+The run before this reported paraphrase recall@5 as 29%. It asked each case's questions right after loading that case, so earlier questions searched fewer memories. For example, "Which operating system is on the computer I use?" found its memory at rank 5 with 13 memories loaded, but at rank 8 with all 38.
 
 ## Running it
 

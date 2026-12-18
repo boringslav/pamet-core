@@ -22,8 +22,14 @@ const DB_PATH = new URL("../eval.db", import.meta.url).pathname;
 for (const suffix of ["", "-wal", "-shm"]) await rm(DB_PATH + suffix, { force: true });
 const store = openMemoryStore({ path: DB_PATH });
 
+// Load every case first, so each question searches all 38 memories. Asking a
+// case's questions right after loading only that case would let earlier
+// questions search fewer memories, with fewer distractors.
+const idsByCase = new Map<string, Set<string>>();
+
 for (const testCase of cases) {
   const ids = new Set<string>();
+  idsByCase.set(testCase.id, ids);
 
   for (const message of testCase.messages) {
     if (ids.has(message.id)) {
@@ -37,6 +43,10 @@ for (const testCase of cases) {
       scope: SCOPE,
     });
   }
+}
+
+for (const testCase of cases) {
+  const ids = idsByCase.get(testCase.id)!;
 
   for (const { question, type, expected } of testCase.questions) {
     const returned = store

@@ -16,7 +16,7 @@
       "count": 7,
       "scores": {
         "recall@1": 0,
-        "recall@5": 0.2857142857142857,
+        "recall@5": 0.14285714285714285,
         "recall@10": 0.2857142857142857,
         "allFound@10": 0.2857142857142857
       }
@@ -42,7 +42,14 @@
       "returned": [
         "case-001#m1",
         "case-001#m2",
-        "case-001#m3"
+        "case-005#m4",
+        "case-002#m1",
+        "case-004#m5",
+        "case-002#m4",
+        "case-001#m3",
+        "case-005#m1",
+        "case-004#m4",
+        "case-004#m9"
       ],
       "missed": [],
       "scores": {
@@ -59,7 +66,18 @@
       "expected": [
         "case-001#m3"
       ],
-      "returned": [],
+      "returned": [
+        "case-003#m7",
+        "case-002#m9",
+        "case-004#m6",
+        "case-002#m3",
+        "case-002#m2",
+        "case-005#m5",
+        "case-004#m3",
+        "case-002#m10",
+        "case-002#m8",
+        "case-005#m3"
+      ],
       "missed": [
         "case-001#m3"
       ],
@@ -81,7 +99,13 @@
         "case-002#m2",
         "case-002#m10",
         "case-002#m8",
-        "case-002#m3"
+        "case-005#m3",
+        "case-003#m7",
+        "case-003#m2",
+        "case-004#m6",
+        "case-002#m3",
+        "case-005#m5",
+        "case-004#m3"
       ],
       "missed": [],
       "scores": {
@@ -100,20 +124,20 @@
       ],
       "returned": [
         "case-002#m7",
+        "case-003#m1",
+        "case-004#m9",
+        "case-003#m7",
+        "case-003#m2",
         "case-002#m2",
-        "case-002#m6",
         "case-002#m10",
         "case-002#m8",
-        "case-002#m5",
-        "case-002#m1",
-        "case-002#m4",
-        "case-001#m3",
-        "case-001#m2"
+        "case-005#m3",
+        "case-004#m2"
       ],
       "missed": [],
       "scores": {
         "recall@1": 0,
-        "recall@5": 1,
+        "recall@5": 0,
         "recall@10": 1,
         "allFound@10": 1
       }
@@ -127,6 +151,7 @@
       ],
       "returned": [
         "case-001#m2",
+        "case-005#m4",
         "case-001#m1"
       ],
       "missed": [
@@ -149,14 +174,14 @@
       "returned": [
         "case-003#m5",
         "case-003#m4",
+        "case-004#m10",
+        "case-004#m8",
         "case-003#m7",
         "case-003#m2",
         "case-002#m6",
         "case-003#m10",
         "case-002#m7",
-        "case-003#m1",
-        "case-002#m5",
-        "case-003#m3"
+        "case-003#m1"
       ],
       "missed": [],
       "scores": {
@@ -181,9 +206,9 @@
         "case-002#m2",
         "case-002#m10",
         "case-002#m8",
+        "case-005#m3",
         "case-003#m5",
-        "case-003#m4",
-        "case-002#m6"
+        "case-003#m4"
       ],
       "missed": [],
       "scores": {
@@ -224,11 +249,11 @@
         "case-002#m2",
         "case-002#m10",
         "case-002#m8",
+        "case-005#m3",
         "case-003#m7",
         "case-003#m2",
-        "case-004#m6",
-        "case-003#m9",
-        "case-002#m3"
+        "case-005#m2",
+        "case-003#m9"
       ],
       "missed": [],
       "scores": {
@@ -251,11 +276,11 @@
         "case-002#m4",
         "case-001#m3",
         "case-001#m2",
+        "case-005#m1",
         "case-004#m4",
+        "case-005#m4",
         "case-004#m9",
-        "case-002#m7",
-        "case-002#m9",
-        "case-001#m1"
+        "case-002#m7"
       ],
       "missed": [],
       "scores": {
@@ -273,6 +298,7 @@
         "case-004#m7"
       ],
       "returned": [
+        "case-005#m2",
         "case-003#m9",
         "case-004#m2",
         "case-004#m1",
@@ -281,8 +307,7 @@
         "case-003#m3",
         "case-004#m5",
         "case-002#m4",
-        "case-001#m3",
-        "case-001#m2"
+        "case-001#m3"
       ],
       "missed": [
         "case-004#m7"
