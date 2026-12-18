@@ -53,4 +53,4 @@ Weakest spots:
 - Writing the eval wiring alone (so far reasoned about, not written)
 - Picking test inputs that a wrong implementation fails
 
-Next: write `averageByType` test-first and finish [#9](https://github.com/boringslav/pamet-core/issues/9), then embeddings.
+Next: embeddings.
