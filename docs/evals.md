@@ -59,6 +59,17 @@ Two files are only comparable if they used the same test:
 - Adding a question, or rewording one, moves the score while search stays the same. Counting questions misses a reword, so save a **hash** of `cases.json`.
 - Search must return at least as many results as the largest k. With a limit of 5, "recall@10" is really recall@5. Raising the limit leaves recall@1 and recall@5 unchanged.
 
+A question type with no questions has no average (`0 / 0` is `NaN`, which JSON writes as `null` without any error). Save the number of questions per type, and `null` scores when it is zero.
+
+## What the eval does not tell you
+
+- **Whether the answer is right.** It tests search only. The model can ignore a memory that search returned.
+- **How search holds up at scale.** A few dozen memories give the right one little competition. More distractor memories make the test closer to real use.
+
+## Testing the scoring code
+
+Pick test inputs that a wrong implementation fails. `[0.5, 1, 0]` has both mean and median 0.5; `[1, 1, 0.4]` tells them apart. Compare decimals with `toBeCloseTo`.
+
 ## Current results (BM25, k = 5, 2026-12-16)
 
 | | Score |
