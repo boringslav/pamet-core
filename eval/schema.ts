@@ -19,3 +19,32 @@ export const CaseSchema = z.object({
 });
 
 export const CasesSchema = z.array(CaseSchema);
+
+export type QuestionType = z.infer<typeof CaseSchema>["questions"][number]["type"];
+
+export type Scores = {
+  "recall@1": number;
+  "recall@5": number;
+  "recall@10": number;
+  "allFound@10": number;
+};
+
+/** Contents of eval/results/<suite>-<method>.json */
+export type EvalResults = {
+  suite: string;
+  method: string;
+  /** Hash of the cases file. Runs are only comparable if it matches. */
+  casesHash: string;
+  /** Macro averages for each question type. */
+  byType: Record<QuestionType, Scores>;
+  questions: {
+    caseId: string;
+    question: string;
+    type: QuestionType;
+    expected: string[];
+    /** Refs search gave back, best first. */
+    returned: string[];
+    missed: string[];
+    scores: Scores;
+  }[];
+};

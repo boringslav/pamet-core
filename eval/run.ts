@@ -1,16 +1,17 @@
 import { Database } from "bun:sqlite";
 import { openMemoryStore } from "../src/memory/store";
 import rawCases from "./cases.json";
-import { recallAtK } from "./metrics";
-import { CasesSchema } from "./schema";
+import { allFoundAtK, recallAtK } from "./metrics";
+import { CasesSchema, type EvalResults } from "./schema";
 
-const LIMIT = 5;
+// Deep enough for the largest k that gets scored.
+const LIMIT = 10;
 // Every hand-written case shares one user, so the cases act as each other's distractors.
 const SCOPE = { userId: "handwritten" };
 const cases = CasesSchema.parse(rawCases);
 const scores: Record<string, { found: number; total: number }> = {};
-// One recall@5 score per question.
-const recalls: number[] = [];
+// One entry per question, for the results file.
+const questions: EvalResults["questions"] = [];
 
 // One database for every case and run, in the project root for DataGrip.
 const DB_PATH = new URL("../eval.db", import.meta.url).pathname;
@@ -46,9 +47,23 @@ for (const testCase of cases) {
       .search(question, { scope: SCOPE, limit: LIMIT })
       .map((r) => r.memory.source.ref);
     const expectedRefs = expected.map((id) => `${testCase.id}#${id}`);
-    recalls.push(recallAtK(expectedRefs, returned, 5));
+    questions.push({
+      caseId: testCase.id,
+      question,
+      type,
+      expected: expectedRefs,
+      returned,
+      missed: expectedRefs.filter((ref) => !returned.includes(ref)),
+      scores: {
+        "recall@1": recallAtK(expectedRefs, returned, 1),
+        "recall@5": recallAtK(expectedRefs, returned, 5),
+        "recall@10": recallAtK(expectedRefs, returned, 10),
+        "allFound@10": allFoundAtK(expectedRefs, returned, 10),
+      },
+    });
 
-    const refs = new Set(returned);
+    // The counters below report top 5.
+    const refs = new Set(returned.slice(0, 5));
     const score = (scores[type] ??= { found: 0, total: 0 });
 
     for (const id of expected) {
@@ -76,5 +91,5 @@ for (const [type, score] of Object.entries(scores)) {
 }
 report("overall", found, total);
 
-const macro = recalls.reduce((sum, recall) => sum + recall, 0) / recalls.length;
+const macro = questions.reduce((sum, q) => sum + q.scores["recall@5"], 0) / questions.length;
 console.log(`macro recall@5: ${Math.round(macro * 100)}%`);
