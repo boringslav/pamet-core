@@ -52,6 +52,7 @@ One overall number is not enough to compare methods:
 
 - It can't say which type changed. A gain in paraphrase and a loss in multi-hop can cancel out.
 - So report each type separately.
+- Keep every run. Overwriting the last one means there is nothing to compare a change against.
 - A type score says *that* something dropped, not *where*. So also save, per question: the question, expected refs and returned refs in order. Missed refs and score follow from those.
 
 Two files are only comparable if they used the same test:
@@ -87,7 +88,8 @@ The run before this reported paraphrase recall@5 as 29%. It asked each case's qu
 ## Running it
 
 ```sh
-bun run eval        # run eval/cases.json and write the results file
+bun run eval        # run eval/cases.json and save a new results file
+bun eval/diff.ts    # compare the two most recent runs (or pass two results files)
 bun test test/eval  # test the scoring functions
 ```
 
@@ -96,6 +98,7 @@ bun test test/eval  # test the scoring functions
 | `eval/cases.json` | memories, questions, expected answers |
 | `eval/metrics.ts` | `recallAtK`, `allFoundAtK`, `averageByType` |
 | `eval/run.ts` | runs every question, prints and saves scores |
-| `eval/results/` | one results file per suite and method |
+| `eval/diff.ts` | compares two runs, per type and per question |
+| `eval/results/` | one file per run, named `<suite>-<method>-<time>.json`, never overwritten |
 
 Background: [reading list](reading-list.md), section 2.

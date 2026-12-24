@@ -9,6 +9,7 @@ const LIMIT = 10;
 const SCOPE = { userId: "handwritten" };
 const SUITE = "handwritten";
 const METHOD = "bm25";
+const ranAt = new Date().toISOString();
 // Hashed and parsed from the same text, so the hash always describes what was run.
 const casesText = await Bun.file(new URL("./cases.json", import.meta.url)).text();
 const casesHash = new Bun.CryptoHasher("sha256").update(casesText).digest("hex");
@@ -82,6 +83,7 @@ function summarize(type: QuestionType) {
 const results: EvalResults = {
   suite: SUITE,
   method: METHOD,
+  ranAt,
   casesHash,
   byType: {
     "same-words": summarize("same-words"),
@@ -103,5 +105,7 @@ for (const [type, { count, scores }] of Object.entries(results.byType)) {
   console.log(`${type} (${count}): ${summary}`);
 }
 
-const resultsUrl = new URL(`./results/${SUITE}-${METHOD}.json`, import.meta.url);
+// One file per run, never overwritten. Colons are not allowed in file names on every
+// system, and with them replaced the names still sort oldest first.
+const resultsUrl = new URL(`./results/${SUITE}-${METHOD}-${ranAt.replaceAll(":", "-")}.json`, import.meta.url);
 await Bun.write(resultsUrl, `${JSON.stringify(results, null, 2)}\n`);

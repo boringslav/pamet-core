@@ -32,10 +32,12 @@ export type Scores = {
 /** `scores` is null when there are no questions of the type. */
 export type TypeScores = { count: number; scores: Scores | null };
 
-/** Contents of eval/results/<suite>-<method>.json */
+/** Contents of eval/results/<suite>-<method>-<ranAt>.json, one file per run */
 export type EvalResults = {
   suite: string;
   method: string;
+  /** When the run started, as an ISO 8601 UTC time. Also in the file name. */
+  ranAt: string;
   /** Hash of the cases file. Runs are only comparable if it matches. */
   casesHash: string;
   /** Macro averages for each question type. */
