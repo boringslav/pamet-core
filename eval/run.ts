@@ -22,7 +22,7 @@ const DB_PATH = new URL("../eval.db", import.meta.url).pathname;
 for (const suffix of ["", "-wal", "-shm"]) await rm(DB_PATH + suffix, { force: true });
 const store = openMemoryStore({ path: DB_PATH });
 
-// Load every case first, so each question searches all 38 memories. Asking a
+// Load every case first, so each question searches every memory. Asking a
 // case's questions right after loading only that case would let earlier
 // questions search fewer memories, with fewer distractors.
 const idsByCase = new Map<string, Set<string>>();
