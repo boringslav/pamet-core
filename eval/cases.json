@@ -1,288 +1,395 @@
 [
-    {
-        "id": "case-001",
-        "messages": [
-            {
-                "id": "m1",
-                "text": "I've started using Bun for this project."
-            },
-            {
-                "id": "m2",
-                "text": "I had pasta for lunch."
-            },
-            {
-                "id": "m3",
-                "text": "I store everything in SQLite."
-            }
-        ],
-        "questions": [
-            {
-                "question": "What am I using for this project?",
-                "type": "same-words",
-                "expected": [
-                    "m1"
-                ]
-            },
-            {
-                "question": "Which database holds my data?",
-                "type": "paraphrase",
-                "expected": [
-                    "m3"
-                ]
-            }
+  {
+    "id": "case-001",
+    "messages": [
+      {
+        "id": "m1",
+        "text": "I've started using Bun for this project."
+      },
+      {
+        "id": "m2",
+        "text": "I had pasta for lunch."
+      },
+      {
+        "id": "m3",
+        "text": "I store everything in SQLite."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What am I using for this project?",
+        "type": "same-words",
+        "expected": [
+          "m1"
         ]
-    },
-    {
-        "id": "case-002",
-        "messages": [
-            {
-                "id": "m1",
-                "text": "I'm allergic to nothing, but I avoid coffee after lunch."
-            },
-            {
-                "id": "m2",
-                "text": "My favourite editor is Zed."
-            },
-            {
-                "id": "m3",
-                "text": "My teammate swears by Vim."
-            },
-            {
-                "id": "m4",
-                "text": "I prefer tabs over spaces."
-            },
-            {
-                "id": "m5",
-                "text": "I usually start work at seven in the morning."
-            },
-            {
-                "id": "m6",
-                "text": "The office coffee machine broke again."
-            },
-            {
-                "id": "m7",
-                "text": "I run in the park on Sundays."
-            },
-            {
-                "id": "m8",
-                "text": "My laptop is a ThinkPad running Linux."
-            },
-            {
-                "id": "m9",
-                "text": "I'm reading a book about database internals."
-            },
-            {
-                "id": "m10",
-                "text": "My sister's laptop is a MacBook."
-            }
-        ],
-        "questions": [
-            {
-                "question": "What is my favourite editor?",
-                "type": "same-words",
-                "expected": [
-                    "m2"
-                ]
-            },
-            {
-                "question": "Which operating system is on the computer I use?",
-                "type": "paraphrase",
-                "expected": [
-                    "m8"
-                ]
-            },
-            {
-                "question": "How should code be indented for me?",
-                "type": "paraphrase",
-                "expected": [
-                    "m4"
-                ]
-            }
+      },
+      {
+        "question": "Which database holds my data?",
+        "type": "paraphrase",
+        "expected": [
+          "m3"
         ]
-    },
-    {
-        "id": "case-003",
-        "messages": [
-            {
-                "id": "m1",
-                "text": "We deployed the API on Heroku last spring."
-            },
-            {
-                "id": "m2",
-                "text": "The frontend is built with Svelte."
-            },
-            {
-                "id": "m3",
-                "text": "We moved the API from Heroku to Fly.io yesterday."
-            },
-            {
-                "id": "m4",
-                "text": "The team meets every Tuesday."
-            },
-            {
-                "id": "m5",
-                "text": "Anna owns the billing service."
-            },
-            {
-                "id": "m6",
-                "text": "Tests must pass before merging."
-            },
-            {
-                "id": "m7",
-                "text": "The staging database is refreshed nightly."
-            },
-            {
-                "id": "m8",
-                "text": "Marketing wants a new landing page."
-            },
-            {
-                "id": "m9",
-                "text": "We log errors to Sentry."
-            },
-            {
-                "id": "m10",
-                "text": "The old frontend was written in jQuery."
-            }
-        ],
-        "questions": [
-            {
-                "question": "Who owns the billing service?",
-                "type": "same-words",
-                "expected": [
-                    "m5"
-                ]
-            },
-            {
-                "question": "Where is the API hosted now?",
-                "type": "same-words",
-                "expected": [
-                    "m3"
-                ]
-            },
-            {
-                "question": "Which tool tracks our crashes?",
-                "type": "paraphrase",
-                "expected": [
-                    "m9"
-                ]
-            }
+      }
+    ]
+  },
+  {
+    "id": "case-002",
+    "messages": [
+      {
+        "id": "m1",
+        "text": "I'm allergic to nothing, but I avoid coffee after lunch."
+      },
+      {
+        "id": "m2",
+        "text": "My favourite editor is Zed."
+      },
+      {
+        "id": "m3",
+        "text": "My teammate swears by Vim."
+      },
+      {
+        "id": "m4",
+        "text": "I prefer tabs over spaces."
+      },
+      {
+        "id": "m5",
+        "text": "I usually start work at seven in the morning."
+      },
+      {
+        "id": "m6",
+        "text": "The office coffee machine broke again."
+      },
+      {
+        "id": "m7",
+        "text": "I run in the park on Sundays."
+      },
+      {
+        "id": "m8",
+        "text": "My laptop is a ThinkPad running Linux."
+      },
+      {
+        "id": "m9",
+        "text": "I'm reading a book about database internals."
+      },
+      {
+        "id": "m10",
+        "text": "My sister's laptop is a MacBook."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is my favourite editor?",
+        "type": "same-words",
+        "expected": [
+          "m2"
         ]
-    },
-    {
-        "id": "case-004",
-        "messages": [
-            {
-                "id": "m1",
-                "text": "I'm planning a trip to Japan in April."
-            },
-            {
-                "id": "m2",
-                "text": "I want to see the cherry blossoms in Kyoto."
-            },
-            {
-                "id": "m3",
-                "text": "My colleague visited Japan last autumn."
-            },
-            {
-                "id": "m4",
-                "text": "I always pick a window seat."
-            },
-            {
-                "id": "m5",
-                "text": "I don't eat meat."
-            },
-            {
-                "id": "m6",
-                "text": "My passport photo looks terrible."
-            },
-            {
-                "id": "m7",
-                "text": "I'd rather take trains than rent a car."
-            },
-            {
-                "id": "m8",
-                "text": "The flight to Lisbon was delayed."
-            },
-            {
-                "id": "m9",
-                "text": "I pack only a carry-on bag."
-            },
-            {
-                "id": "m10",
-                "text": "Hotels near the station are convenient."
-            }
-        ],
-        "questions": [
-            {
-                "question": "When is my trip to Japan?",
-                "type": "same-words",
-                "expected": [
-                    "m1"
-                ]
-            },
-            {
-                "question": "Am I vegetarian?",
-                "type": "paraphrase",
-                "expected": [
-                    "m5"
-                ]
-            },
-            {
-                "question": "How do I like to get around?",
-                "type": "paraphrase",
-                "expected": [
-                    "m7"
-                ]
-            }
+      },
+      {
+        "question": "Which operating system is on the computer I use?",
+        "type": "paraphrase",
+        "expected": [
+          "m8"
         ]
-    },
-    {
-        "id": "case-005",
-        "messages": [
-            {
-                "id": "m1",
-                "text": "I have a cat named Whiskers."
-            },
-            {
-                "id": "m2",
-                "text": "Whiskers likes to eat steak"
-            },
-            {
-                "id": "m3",
-                "text": "My neighbor's dog Rex is always barking."
-            },
-            {
-                "id": "m4",
-                "text": "I had chicken for dinner last night."
-            },
-            {
-                "id": "m5",
-                "text": "My sister named her goldfish Bubbles."
-            }
-        ],
-        "questions": [
-            {
-                "question": "What is the name of my cat?",
-                "type": "same-words",
-                "expected": [
-                    "m1"
-                ]
-            },
-            {
-                "question": "What is my pet's name?",
-                "type": "paraphrase",
-                "expected": [
-                    "m1"
-                ]
-            },
-            {
-                "question": "What does the cat like to eat?",
-                "type": "multi-hop",
-                "expected": [
-                    "m1",
-                    "m2"
-                ]
-            }
+      },
+      {
+        "question": "How should code be indented for me?",
+        "type": "paraphrase",
+        "expected": [
+          "m4"
         ]
-    }
+      }
+    ]
+  },
+  {
+    "id": "case-003",
+    "messages": [
+      {
+        "id": "m1",
+        "text": "We deployed the API on Heroku last spring."
+      },
+      {
+        "id": "m2",
+        "text": "The frontend is built with Svelte."
+      },
+      {
+        "id": "m3",
+        "text": "We moved the API from Heroku to Fly.io yesterday."
+      },
+      {
+        "id": "m4",
+        "text": "The team meets every Tuesday."
+      },
+      {
+        "id": "m5",
+        "text": "Anna owns the billing service."
+      },
+      {
+        "id": "m6",
+        "text": "Tests must pass before merging."
+      },
+      {
+        "id": "m7",
+        "text": "The staging database is refreshed nightly."
+      },
+      {
+        "id": "m8",
+        "text": "Marketing wants a new landing page."
+      },
+      {
+        "id": "m9",
+        "text": "We log errors to Sentry."
+      },
+      {
+        "id": "m10",
+        "text": "The old frontend was written in jQuery."
+      }
+    ],
+    "questions": [
+      {
+        "question": "Who owns the billing service?",
+        "type": "same-words",
+        "expected": [
+          "m5"
+        ]
+      },
+      {
+        "question": "Where is the API hosted now?",
+        "type": "same-words",
+        "expected": [
+          "m3"
+        ]
+      },
+      {
+        "question": "Which tool tracks our crashes?",
+        "type": "paraphrase",
+        "expected": [
+          "m9"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "case-004",
+    "messages": [
+      {
+        "id": "m1",
+        "text": "I'm planning a trip to Japan in April."
+      },
+      {
+        "id": "m2",
+        "text": "I want to see the cherry blossoms in Kyoto."
+      },
+      {
+        "id": "m3",
+        "text": "My colleague visited Japan last autumn."
+      },
+      {
+        "id": "m4",
+        "text": "I always pick a window seat."
+      },
+      {
+        "id": "m5",
+        "text": "I don't eat meat."
+      },
+      {
+        "id": "m6",
+        "text": "My passport photo looks terrible."
+      },
+      {
+        "id": "m7",
+        "text": "I'd rather take trains than rent a car."
+      },
+      {
+        "id": "m8",
+        "text": "The flight to Lisbon was delayed."
+      },
+      {
+        "id": "m9",
+        "text": "I pack only a carry-on bag."
+      },
+      {
+        "id": "m10",
+        "text": "Hotels near the station are convenient."
+      }
+    ],
+    "questions": [
+      {
+        "question": "When is my trip to Japan?",
+        "type": "same-words",
+        "expected": [
+          "m1"
+        ]
+      },
+      {
+        "question": "Am I vegetarian?",
+        "type": "paraphrase",
+        "expected": [
+          "m5"
+        ]
+      },
+      {
+        "question": "How do I like to get around?",
+        "type": "paraphrase",
+        "expected": [
+          "m7"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "case-005",
+    "messages": [
+      {
+        "id": "m1",
+        "text": "I have a cat named Whiskers."
+      },
+      {
+        "id": "m2",
+        "text": "Whiskers likes to eat steak"
+      },
+      {
+        "id": "m3",
+        "text": "My neighbor's dog Rex is always barking."
+      },
+      {
+        "id": "m4",
+        "text": "I had chicken for dinner last night."
+      },
+      {
+        "id": "m5",
+        "text": "My sister named her goldfish Bubbles."
+      }
+    ],
+    "questions": [
+      {
+        "question": "What is the name of my cat?",
+        "type": "same-words",
+        "expected": [
+          "m1"
+        ]
+      },
+      {
+        "question": "What is my pet's name?",
+        "type": "paraphrase",
+        "expected": [
+          "m1"
+        ]
+      },
+      {
+        "question": "What does the cat like to eat?",
+        "type": "multi-hop",
+        "expected": [
+          "m1",
+          "m2"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "case-006",
+    "messages": [
+      {
+        "id": "m1",
+        "text": "My friend Ivan just moved to Plovdiv"
+      },
+      {
+        "id": "m2",
+        "text": "Ivan runs 1km in 6 minutes"
+      },
+      {
+        "id": "m3",
+        "text": "My friend Volen runs 1km in 7 minutes"
+      },
+      {
+        "id": "m4",
+        "text": "Volen visited Plovdiv last summer"
+      },
+      {
+        "id": "m5",
+        "text": "Me and my friends grew up in Sofia"
+      },
+      {
+        "id": "m6",
+        "text": "My cousin Petar lives in Plovdiv"
+      },
+      {
+        "id": "m7",
+        "text": "My friend Niki moved to a new flat in Sofia"
+      },
+      {
+        "id": "m8",
+        "text": "Ivan's sister runs a bakery near the Plovdiv old town"
+      },
+      {
+        "id": "m9",
+        "text": "I run 1km in 5 minutes on a good day"
+      },
+      {
+        "id": "m10",
+        "text": "My friend Dani swims 1km in 20 minutes"
+      },
+      {
+        "id": "m11",
+        "text": "The Plovdiv half marathon starts at 9am"
+      },
+      {
+        "id": "m12",
+        "text": "There is a new running track in South Park in Sofia"
+      },
+      {
+        "id": "m13",
+        "text": "My friend Mila is thinking of moving to Varna"
+      },
+      {
+        "id": "m14",
+        "text": "Volen is faster on a bike than on foot"
+      },
+      {
+        "id": "m15",
+        "text": "My colleague Georgi grew up in Burgas"
+      }
+    ],
+    "questions": [
+      {
+        "question": "How fast does my friend who lives in Plovdiv run 1km?",
+        "type": "multi-hop",
+        "expected": [
+          "m1",
+          "m2"
+        ]
+      },
+      {
+        "question": "Who is the friend who left the city we grew up in?",
+        "type": "multi-hop",
+        "expected": [
+          "m5",
+          "m1"
+        ]
+      },
+      {
+        "question": "Is my friend who visited Plovdiv faster or slower at 1km than my friend who moved there?",
+        "type": "multi-hop",
+        "expected": [
+          "m4",
+          "m3",
+          "m1",
+          "m2"
+        ]
+      },
+      {
+        "question": "Who was travelling last year?",
+        "type": "paraphrase",
+        "expected": [
+          "m4"
+        ]
+      },
+      {
+        "question": "Where did my friends and I play as children",
+        "type": "paraphrase",
+        "expected": [
+          "m5"
+        ]
+      }
+    ]
+  }
 ]
