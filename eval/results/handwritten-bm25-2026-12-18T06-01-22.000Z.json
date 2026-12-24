@@ -1,0 +1,408 @@
+{
+  "suite": "handwritten",
+  "method": "bm25",
+  "ranAt": "2026-12-18T06:01:22.000Z",
+  "casesHash": "9636f347beeaa288c3147ac16db718a55191452af7ef25f353389ca73413cab5",
+  "byType": {
+    "same-words": {
+      "count": 6,
+      "scores": {
+        "recall@1": 0.8333333333333334,
+        "recall@5": 1,
+        "recall@10": 1,
+        "allFound@10": 1
+      }
+    },
+    "paraphrase": {
+      "count": 7,
+      "scores": {
+        "recall@1": 0,
+        "recall@5": 0.14285714285714285,
+        "recall@10": 0.2857142857142857,
+        "allFound@10": 0.2857142857142857
+      }
+    },
+    "multi-hop": {
+      "count": 1,
+      "scores": {
+        "recall@1": 0.5,
+        "recall@5": 1,
+        "recall@10": 1,
+        "allFound@10": 1
+      }
+    }
+  },
+  "questions": [
+    {
+      "caseId": "case-001",
+      "question": "What am I using for this project?",
+      "type": "same-words",
+      "expected": [
+        "case-001#m1"
+      ],
+      "returned": [
+        "case-001#m1",
+        "case-001#m2",
+        "case-005#m4",
+        "case-002#m1",
+        "case-004#m5",
+        "case-002#m4",
+        "case-001#m3",
+        "case-005#m1",
+        "case-004#m4",
+        "case-004#m9"
+      ],
+      "missed": [],
+      "scores": {
+        "recall@1": 1,
+        "recall@5": 1,
+        "recall@10": 1,
+        "allFound@10": 1
+      }
+    },
+    {
+      "caseId": "case-001",
+      "question": "Which database holds my data?",
+      "type": "paraphrase",
+      "expected": [
+        "case-001#m3"
+      ],
+      "returned": [
+        "case-003#m7",
+        "case-002#m9",
+        "case-004#m6",
+        "case-002#m3",
+        "case-002#m2",
+        "case-005#m5",
+        "case-004#m3",
+        "case-002#m10",
+        "case-002#m8",
+        "case-005#m3"
+      ],
+      "missed": [
+        "case-001#m3"
+      ],
+      "scores": {
+        "recall@1": 0,
+        "recall@5": 0,
+        "recall@10": 0,
+        "allFound@10": 0
+      }
+    },
+    {
+      "caseId": "case-002",
+      "question": "What is my favourite editor?",
+      "type": "same-words",
+      "expected": [
+        "case-002#m2"
+      ],
+      "returned": [
+        "case-002#m2",
+        "case-002#m10",
+        "case-002#m8",
+        "case-005#m3",
+        "case-003#m7",
+        "case-003#m2",
+        "case-004#m6",
+        "case-002#m3",
+        "case-005#m5",
+        "case-004#m3"
+      ],
+      "missed": [],
+      "scores": {
+        "recall@1": 1,
+        "recall@5": 1,
+        "recall@10": 1,
+        "allFound@10": 1
+      }
+    },
+    {
+      "caseId": "case-002",
+      "question": "Which operating system is on the computer I use?",
+      "type": "paraphrase",
+      "expected": [
+        "case-002#m8"
+      ],
+      "returned": [
+        "case-002#m7",
+        "case-003#m1",
+        "case-004#m9",
+        "case-003#m7",
+        "case-003#m2",
+        "case-002#m2",
+        "case-002#m10",
+        "case-002#m8",
+        "case-005#m3",
+        "case-004#m2"
+      ],
+      "missed": [],
+      "scores": {
+        "recall@1": 0,
+        "recall@5": 0,
+        "recall@10": 1,
+        "allFound@10": 1
+      }
+    },
+    {
+      "caseId": "case-002",
+      "question": "How should code be indented for me?",
+      "type": "paraphrase",
+      "expected": [
+        "case-002#m4"
+      ],
+      "returned": [
+        "case-001#m2",
+        "case-005#m4",
+        "case-001#m1"
+      ],
+      "missed": [
+        "case-002#m4"
+      ],
+      "scores": {
+        "recall@1": 0,
+        "recall@5": 0,
+        "recall@10": 0,
+        "allFound@10": 0
+      }
+    },
+    {
+      "caseId": "case-003",
+      "question": "Who owns the billing service?",
+      "type": "same-words",
+      "expected": [
+        "case-003#m5"
+      ],
+      "returned": [
+        "case-003#m5",
+        "case-003#m4",
+        "case-004#m10",
+        "case-004#m8",
+        "case-003#m7",
+        "case-003#m2",
+        "case-002#m6",
+        "case-003#m10",
+        "case-002#m7",
+        "case-003#m1"
+      ],
+      "missed": [],
+      "scores": {
+        "recall@1": 1,
+        "recall@5": 1,
+        "recall@10": 1,
+        "allFound@10": 1
+      }
+    },
+    {
+      "caseId": "case-003",
+      "question": "Where is the API hosted now?",
+      "type": "same-words",
+      "expected": [
+        "case-003#m3"
+      ],
+      "returned": [
+        "case-003#m1",
+        "case-003#m3",
+        "case-003#m7",
+        "case-003#m2",
+        "case-002#m2",
+        "case-002#m10",
+        "case-002#m8",
+        "case-005#m3",
+        "case-003#m5",
+        "case-003#m4"
+      ],
+      "missed": [],
+      "scores": {
+        "recall@1": 0,
+        "recall@5": 1,
+        "recall@10": 1,
+        "allFound@10": 1
+      }
+    },
+    {
+      "caseId": "case-003",
+      "question": "Which tool tracks our crashes?",
+      "type": "paraphrase",
+      "expected": [
+        "case-003#m9"
+      ],
+      "returned": [],
+      "missed": [
+        "case-003#m9"
+      ],
+      "scores": {
+        "recall@1": 0,
+        "recall@5": 0,
+        "recall@10": 0,
+        "allFound@10": 0
+      }
+    },
+    {
+      "caseId": "case-004",
+      "question": "When is my trip to Japan?",
+      "type": "same-words",
+      "expected": [
+        "case-004#m1"
+      ],
+      "returned": [
+        "case-004#m1",
+        "case-004#m3",
+        "case-002#m2",
+        "case-002#m10",
+        "case-002#m8",
+        "case-005#m3",
+        "case-003#m7",
+        "case-003#m2",
+        "case-005#m2",
+        "case-003#m9"
+      ],
+      "missed": [],
+      "scores": {
+        "recall@1": 1,
+        "recall@5": 1,
+        "recall@10": 1,
+        "allFound@10": 1
+      }
+    },
+    {
+      "caseId": "case-004",
+      "question": "Am I vegetarian?",
+      "type": "paraphrase",
+      "expected": [
+        "case-004#m5"
+      ],
+      "returned": [
+        "case-002#m1",
+        "case-004#m5",
+        "case-002#m4",
+        "case-001#m3",
+        "case-001#m2",
+        "case-005#m1",
+        "case-004#m4",
+        "case-005#m4",
+        "case-004#m9",
+        "case-002#m7"
+      ],
+      "missed": [],
+      "scores": {
+        "recall@1": 0,
+        "recall@5": 1,
+        "recall@10": 1,
+        "allFound@10": 1
+      }
+    },
+    {
+      "caseId": "case-004",
+      "question": "How do I like to get around?",
+      "type": "paraphrase",
+      "expected": [
+        "case-004#m7"
+      ],
+      "returned": [
+        "case-005#m2",
+        "case-003#m9",
+        "case-004#m2",
+        "case-004#m1",
+        "case-004#m8",
+        "case-002#m1",
+        "case-003#m3",
+        "case-004#m5",
+        "case-002#m4",
+        "case-001#m3"
+      ],
+      "missed": [
+        "case-004#m7"
+      ],
+      "scores": {
+        "recall@1": 0,
+        "recall@5": 0,
+        "recall@10": 0,
+        "allFound@10": 0
+      }
+    },
+    {
+      "caseId": "case-005",
+      "question": "What is the name of my cat?",
+      "type": "same-words",
+      "expected": [
+        "case-005#m1"
+      ],
+      "returned": [
+        "case-005#m1",
+        "case-002#m2",
+        "case-002#m10",
+        "case-002#m8",
+        "case-005#m3",
+        "case-003#m7",
+        "case-003#m2",
+        "case-004#m6",
+        "case-002#m3",
+        "case-005#m5"
+      ],
+      "missed": [],
+      "scores": {
+        "recall@1": 1,
+        "recall@5": 1,
+        "recall@10": 1,
+        "allFound@10": 1
+      }
+    },
+    {
+      "caseId": "case-005",
+      "question": "What is my pet's name?",
+      "type": "paraphrase",
+      "expected": [
+        "case-005#m1"
+      ],
+      "returned": [
+        "case-002#m10",
+        "case-005#m3",
+        "case-002#m2",
+        "case-002#m8",
+        "case-003#m7",
+        "case-003#m2",
+        "case-004#m6",
+        "case-002#m3",
+        "case-005#m5",
+        "case-004#m3"
+      ],
+      "missed": [
+        "case-005#m1"
+      ],
+      "scores": {
+        "recall@1": 0,
+        "recall@5": 0,
+        "recall@10": 0,
+        "allFound@10": 0
+      }
+    },
+    {
+      "caseId": "case-005",
+      "question": "What does the cat like to eat?",
+      "type": "multi-hop",
+      "expected": [
+        "case-005#m1",
+        "case-005#m2"
+      ],
+      "returned": [
+        "case-005#m2",
+        "case-005#m1",
+        "case-004#m5",
+        "case-004#m8",
+        "case-004#m2",
+        "case-003#m3",
+        "case-003#m9",
+        "case-004#m1",
+        "case-002#m1",
+        "case-003#m5"
+      ],
+      "missed": [],
+      "scores": {
+        "recall@1": 0.5,
+        "recall@5": 1,
+        "recall@10": 1,
+        "allFound@10": 1
+      }
+    }
+  ]
+}
